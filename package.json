@@ -1,0 +1,50 @@
+{
+  "name": "my-youtube",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": "10.33.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:watch": "vitest",
+    "db:migrate": "node-pg-migrate up --database-url-var DATABASE_URL --migrations-dir migrations --config-file node-pg-migrate.config.cjs",
+    "db:rollback": "node-pg-migrate down --database-url-var DATABASE_URL --migrations-dir migrations --config-file node-pg-migrate.config.cjs",
+    "db:create": "node-pg-migrate create --migrations-dir migrations --migration-file-language cjs --config-file node-pg-migrate.config.cjs",
+    "db:seed": "node scripts/seed-dev.cjs"
+  },
+  "dependencies": {
+    "next": "16.3.3",
+    "next-auth": "4.24.15",
+    "pg": "8.23.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.6",
+    "@types/node": "24.10.4",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "10.9.1",
+    "eslint-config-next": "16.3.3",
+    "jsdom": "29.0.1",
+    "node-pg-migrate": "9.0.0",
+    "typescript": "6.0.2",
+    "vite": "8.0.1",
+    "vitest": "4.1.11"
+  }
+}
