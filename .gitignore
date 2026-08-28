@@ -19,6 +19,12 @@
 # local database volumes
 /postgres-data/
 
+# Public project configuration and documentation. These negations also make
+# the repository explicit against a developer machine's global ignore rules.
+!/docker-compose.yml
+!/docs/
+!/docs/**
+
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts

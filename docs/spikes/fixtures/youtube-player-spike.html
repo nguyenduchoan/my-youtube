@@ -1,0 +1,229 @@
+<!-- Sprint 0 fixture: serve over local HTTP; do not open with file://. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Player Spike</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    main {
+      width: min(60rem, calc(100% - 2rem));
+      margin: 2rem auto;
+    }
+
+    .notice {
+      padding: 0.75rem 1rem;
+      border: 1px solid ButtonBorder;
+      border-radius: 0.5rem;
+      background: Field;
+    }
+
+    .player-shell {
+      width: 100%;
+      margin-block: 1rem;
+    }
+
+    #player {
+      display: block;
+      width: 100%;
+      min-width: 200px;
+      min-height: 270px;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-block: 1rem;
+    }
+
+    button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0.65rem 1rem;
+      font: inherit;
+    }
+
+    pre {
+      min-height: 12rem;
+      max-height: 24rem;
+      overflow: auto;
+      padding: 1rem;
+      border: 1px solid ButtonBorder;
+      border-radius: 0.5rem;
+      background: Field;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>YouTube IFrame Player spike</h1>
+    <p class="notice" id="notice" role="status">
+      Loading the official YouTube IFrame Player API. No API key is used by this fixture.
+    </p>
+
+    <section aria-labelledby="player-heading">
+      <h2 id="player-heading">Player</h2>
+      <div class="player-shell">
+        <div id="player"></div>
+      </div>
+      <div class="controls" aria-label="Player test controls">
+        <button id="cue" type="button" disabled>Cue</button>
+        <button id="play" type="button" disabled>Play</button>
+        <button id="pause" type="button" disabled>Pause</button>
+        <button id="stop" type="button" disabled>Stop</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="event-heading">
+      <h2 id="event-heading">Event log</h2>
+      <pre id="log" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    const params = new URLSearchParams(window.location.search);
+    const videoId = params.get("video") || "M7lc1UVf-VE";
+    const notice = document.getElementById("notice");
+    const logElement = document.getElementById("log");
+    const buttons = Array.from(document.querySelectorAll("button"));
+    let player;
+
+    const playerStates = {
+      "-1": "unstarted",
+      "0": "ended",
+      "1": "playing",
+      "2": "paused",
+      "3": "buffering",
+      "5": "cued"
+    };
+
+    const playerErrors = {
+      "2": "invalid parameter or malformed video ID",
+      "5": "HTML5 playback error",
+      "100": "video unavailable, removed, or private",
+      "101": "embedding disabled by the owner",
+      "150": "embedding disabled by the owner",
+      "153": "missing Referer or equivalent client identity"
+    };
+
+    function appendLog(type, details = {}) {
+      const record = {
+        timestamp: new Date().toISOString(),
+        type,
+        ...details
+      };
+      logElement.textContent += `${JSON.stringify(record)}\n`;
+      logElement.scrollTop = logElement.scrollHeight;
+    }
+
+    function setControlsEnabled(enabled) {
+      buttons.forEach((button) => {
+        button.disabled = !enabled;
+      });
+    }
+
+    function onPlayerReady() {
+      notice.textContent = `Player ready for video ${videoId}. Autoplay remains disabled.`;
+      setControlsEnabled(true);
+      appendLog("ready", { videoId });
+    }
+
+    function onPlayerStateChange(event) {
+      appendLog("state-change", {
+        code: event.data,
+        state: playerStates[String(event.data)] || "unknown"
+      });
+    }
+
+    function onPlayerError(event) {
+      appendLog("error", {
+        code: event.data,
+        meaning: playerErrors[String(event.data)] || "undocumented error"
+      });
+    }
+
+    function onAutoplayBlocked() {
+      appendLog("autoplay-blocked");
+    }
+
+    window.onYouTubeIframeAPIReady = function onYouTubeIframeAPIReady() {
+      if (!/^https?:$/.test(window.location.protocol)) {
+        notice.textContent = "Serve this fixture over local HTTP or HTTPS so the player receives a valid origin.";
+        appendLog("invalid-origin", { protocol: window.location.protocol });
+        return;
+      }
+
+      player = new YT.Player("player", {
+        width: "960",
+        height: "540",
+        videoId,
+        playerVars: {
+          autoplay: 0,
+          controls: 1,
+          enablejsapi: 1,
+          origin: window.location.origin,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: onPlayerReady,
+          onStateChange: onPlayerStateChange,
+          onError: onPlayerError,
+          onAutoplayBlocked
+        }
+      });
+    };
+
+    document.getElementById("cue").addEventListener("click", () => {
+      player.cueVideoById(videoId);
+      appendLog("command", { name: "cueVideoById", videoId });
+    });
+    document.getElementById("play").addEventListener("click", () => {
+      player.playVideo();
+      appendLog("command", { name: "playVideo" });
+    });
+    document.getElementById("pause").addEventListener("click", () => {
+      player.pauseVideo();
+      appendLog("command", { name: "pauseVideo" });
+    });
+    document.getElementById("stop").addEventListener("click", () => {
+      player.stopVideo();
+      appendLog("command", { name: "stopVideo" });
+    });
+
+    appendLog("fixture-loaded", {
+      videoId,
+      origin: window.location.origin,
+      autoplay: false,
+      relatedVideosMode: "same-channel-only"
+    });
+
+    const apiScript = document.createElement("script");
+    apiScript.src = "https://www.youtube.com/iframe_api";
+    apiScript.async = true;
+    apiScript.onerror = () => {
+      notice.textContent = "The YouTube IFrame Player API could not be loaded.";
+      appendLog("api-load-error");
+    };
+    document.head.appendChild(apiScript);
+  </script>
+</body>
+</html>

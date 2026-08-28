@@ -1,0 +1,280 @@
+<title>Luma MVP Handoff</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Roboto+Mono:wght@500&display=swap');
+
+  :root {
+    --ground: #edf3f0;
+    --surface: #ffffff;
+    --surface-soft: #e3ede8;
+    --ink: #10231d;
+    --muted: #5b6e66;
+    --line: #c6d6cf;
+    --teal: #17665b;
+    --teal-strong: #104a43;
+    --teal-soft: #cae7df;
+    --blue: #316b86;
+    --good: #17704e;
+    --good-soft: #d7efe3;
+    --warn: #91601e;
+    --warn-soft: #f7e8c8;
+    --conditional: #81512a;
+    --conditional-soft: #f2dfcf;
+    --shadow: 0 1.25rem 4rem rgb(20 61 49 / 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #101815;
+      --surface: #19231f;
+      --surface-soft: #21302a;
+      --ink: #edf6f1;
+      --muted: #b4c5bd;
+      --line: #3c5047;
+      --teal: #8bd1c0;
+      --teal-strong: #b2e5d7;
+      --teal-soft: #254c42;
+      --blue: #8bc0d8;
+      --good: #a3dfbd;
+      --good-soft: #204a36;
+      --warn: #f0c984;
+      --warn-soft: #4a3b21;
+      --conditional: #efbd93;
+      --conditional-soft: #4e3525;
+      --shadow: 0 1.25rem 4rem rgb(0 0 0 / 0.28);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #101815;
+    --surface: #19231f;
+    --surface-soft: #21302a;
+    --ink: #edf6f1;
+    --muted: #b4c5bd;
+    --line: #3c5047;
+    --teal: #8bd1c0;
+    --teal-strong: #b2e5d7;
+    --teal-soft: #254c42;
+    --blue: #8bc0d8;
+    --good: #a3dfbd;
+    --good-soft: #204a36;
+    --warn: #f0c984;
+    --warn-soft: #4a3b21;
+    --conditional: #efbd93;
+    --conditional-soft: #4e3525;
+    --shadow: 0 1.25rem 4rem rgb(0 0 0 / 0.28);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "DM Sans", Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--teal-strong); }
+  a:focus-visible { outline: 3px solid var(--warn); outline-offset: 3px; }
+  .page { width: min(100% - 2rem, 72rem); margin: 0 auto; padding: 2.5rem 0 5rem; }
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(15rem, 0.55fr);
+    gap: 2rem;
+    overflow: hidden;
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .hero::after {
+    position: absolute;
+    right: -3.5rem;
+    bottom: -5rem;
+    width: 15rem;
+    height: 15rem;
+    border: 2.5rem solid var(--teal-soft);
+    border-radius: 50% 45% 55% 40%;
+    content: "";
+    transform: rotate(-14deg);
+    pointer-events: none;
+  }
+  .eyebrow, .section-label, .metric-label {
+    margin: 0;
+    color: var(--teal-strong);
+    font-family: "Roboto Mono", monospace;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  h1, h2, h3 { margin: 0; font-family: "Manrope", Arial, sans-serif; text-wrap: balance; }
+  h1 { max-width: 13ch; margin-top: 0.6rem; font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: 0.98; letter-spacing: -0.06em; }
+  h2 { font-size: clamp(1.65rem, 3.2vw, 2.5rem); line-height: 1.12; letter-spacing: -0.04em; }
+  h3 { font-size: 1.05rem; letter-spacing: -0.02em; }
+  .hero-copy { max-width: 62ch; margin: 1.35rem 0 0; color: var(--muted); font-size: 1.08rem; }
+  .hero-status { position: relative; z-index: 1; align-self: end; display: grid; gap: 1rem; }
+  .seal {
+    display: grid;
+    min-height: 13rem;
+    place-content: center;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 50% 44% 48% 43%;
+    background: var(--teal-soft);
+    text-align: center;
+    transform: rotate(3deg);
+  }
+  .seal strong { color: var(--good); font-family: "Manrope", sans-serif; font-size: 2rem; letter-spacing: -0.04em; }
+  .seal span { max-width: 15ch; margin: 0.25rem auto 0; color: var(--muted); font-size: 0.88rem; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-top: 1rem; }
+  .metric { padding: 1.15rem; border: 1px solid var(--line); border-radius: 0.8rem; background: var(--surface); }
+  .metric-value { margin: 0.25rem 0 0; font-family: "Manrope", sans-serif; font-size: 1.45rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .metric-note { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.82rem; }
+  .section { display: grid; gap: 1.25rem; margin-top: 3.5rem; }
+  .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  .section-heading p { max-width: 55ch; margin: 0; color: var(--muted); }
+  .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.55rem; }
+  .flow-step { position: relative; min-height: 9rem; padding: 1rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--surface); }
+  .flow-step:not(:last-child)::after { position: absolute; z-index: 2; right: -0.68rem; top: 50%; color: var(--teal); content: "→"; font-size: 1.1rem; font-weight: 800; transform: translateY(-50%); }
+  .flow-step p { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.87rem; }
+  .grid-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .panel { padding: 1.35rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--surface); }
+  .panel p { margin: 0.55rem 0 0; color: var(--muted); }
+  .evidence { display: grid; gap: 0.7rem; margin-top: 1rem; }
+  .evidence-row { display: grid; grid-template-columns: 1.2fr 0.65fr 1.65fr; gap: 1rem; align-items: center; padding: 0.8rem 0; border-top: 1px solid var(--line); }
+  .evidence-row:first-child { border-top: 0; }
+  .status { display: inline-flex; width: fit-content; align-items: center; gap: 0.4rem; padding: 0.25rem 0.55rem; border-radius: 999px; font-family: "Roboto Mono", monospace; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .status::before { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: currentColor; content: ""; }
+  .status--pass { background: var(--good-soft); color: var(--good); }
+  .status--conditional { background: var(--conditional-soft); color: var(--conditional); }
+  .evidence-detail { color: var(--muted); font-size: 0.9rem; }
+  .boundary { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 1rem; }
+  .boundary-card { padding: 1.5rem; border-radius: 0.9rem; }
+  .boundary-card--local { background: var(--good-soft); color: var(--good); }
+  .boundary-card--release { background: var(--conditional-soft); color: var(--conditional); }
+  .boundary-card p { margin: 0.65rem 0 0; color: currentColor; opacity: 0.85; }
+  .list { display: grid; gap: 0.7rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+  .list li { display: grid; grid-template-columns: 1.25rem 1fr; gap: 0.55rem; }
+  .list li::before { color: var(--teal); content: "✓"; font-weight: 800; }
+  .boundary-card--release .list li::before { color: currentColor; content: "○"; }
+  .changes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  code { padding: 0.1rem 0.35rem; border-radius: 0.3rem; background: var(--surface-soft); color: var(--ink); font-family: "Roboto Mono", monospace; font-size: 0.82em; }
+  .footer-note { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 880px) {
+    .hero, .boundary { grid-template-columns: 1fr; }
+    .hero-status { max-width: 19rem; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .flow { grid-template-columns: repeat(3, 1fr); }
+    .changes { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .page { width: min(100% - 1rem, 72rem); padding-top: 0.5rem; }
+    .hero { border-radius: 0.75rem; }
+    .metrics, .grid-two, .flow { grid-template-columns: 1fr; }
+    .flow-step:not(:last-child)::after { display: none; }
+    .section-heading { align-items: start; flex-direction: column; }
+    .evidence-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<main class="page">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Direct-video MVP · 28 August 2026</p>
+      <h1>A finite library, verified end to end.</h1>
+      <p class="hero-copy">Luma Library now supports the complete local household loop: parent sign-in, strict YouTube intake, deliberate review, PIN-gated child mode, server-authorized playback, revocation, and generic denial.</p>
+    </div>
+    <div class="hero-status">
+      <div class="seal">
+        <strong>Local MVP</strong>
+        <span>Implementation and browser acceptance complete</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="metrics" aria-label="Verification summary">
+    <article class="metric"><p class="metric-label">Vitest</p><p class="metric-value">283 passed</p><p class="metric-note">14 skipped, 41 files</p></article>
+    <article class="metric"><p class="metric-label">PostgreSQL</p><p class="metric-value">14 / 14</p><p class="metric-note">Fresh integration database</p></article>
+    <article class="metric"><p class="metric-label">Playwright</p><p class="metric-value">1 passed</p><p class="metric-note">Tablet Chromium, 17.8s</p></article>
+    <article class="metric"><p class="metric-label">Build gates</p><p class="metric-value">4 green</p><p class="metric-note">Lint, types, tests, build</p></article>
+  </section>
+
+  <section class="section" aria-labelledby="journey-title">
+    <div class="section-heading">
+      <div><p class="section-label">Accepted journey</p><h2 id="journey-title">What the browser proved</h2></div>
+      <p>The test uses development auth, a deterministic fake metadata adapter, a fresh PostgreSQL container, and an intercepted IFrame API script so no external player code executes.</p>
+    </div>
+    <div class="flow">
+      <article class="flow-step"><h3>Parent access</h3><p>Local sign-in and six-digit exit code setup.</p></article>
+      <article class="flow-step"><h3>Intake</h3><p>Add <code>FAKEvideo01</code>; duplicate preserves pending state.</p></article>
+      <article class="flow-step"><h3>Review</h3><p>Pending stays hidden, then parent approval succeeds.</p></article>
+      <article class="flow-step"><h3>Child watch</h3><p>Eligible card appears; authorized player initializes.</p></article>
+      <article class="flow-step"><h3>Exit & revoke</h3><p>PIN returns to Parent; parent revokes with a reason.</p></article>
+      <article class="flow-step"><h3>Fail closed</h3><p>List hides video; guessed watch path reveals no metadata or player.</p></article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="evidence-title">
+    <div class="section-heading">
+      <div><p class="section-label">Evidence ledger</p><h2 id="evidence-title">Current engineering gates</h2></div>
+      <p>Only observed results are listed as passing. Live provider evidence remains separate.</p>
+    </div>
+    <div class="panel evidence">
+      <div class="evidence-row"><strong><code>pnpm lint</code></strong><span class="status status--pass">Pass</span><span class="evidence-detail">ESLint completed with no findings.</span></div>
+      <div class="evidence-row"><strong><code>pnpm typecheck</code></strong><span class="status status--pass">Pass</span><span class="evidence-detail">TypeScript completed with no errors.</span></div>
+      <div class="evidence-row"><strong><code>pnpm test</code></strong><span class="status status--pass">Pass</span><span class="evidence-detail">283 tests passed; PostgreSQL suite is intentionally separate.</span></div>
+      <div class="evidence-row"><strong>PostgreSQL integration</strong><span class="status status--pass">Pass</span><span class="evidence-detail">14 tests on a recreated test container, including migration round-trip and runtime review SQL.</span></div>
+      <div class="evidence-row"><strong><code>pnpm test:e2e</code></strong><span class="status status--pass">Pass</span><span class="evidence-detail">Full parent → child → revoke flow at 1180 × 820 viewport.</span></div>
+      <div class="evidence-row"><strong><code>pnpm build</code></strong><span class="status status--pass">Pass</span><span class="evidence-detail">Next.js production build compiled and generated successfully.</span></div>
+      <div class="evidence-row"><strong>Live Google / YouTube</strong><span class="status status--conditional">Conditional</span><span class="evidence-detail">Requires externally supplied credentials and provider evidence.</span></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="boundary-title">
+    <div class="section-heading">
+      <div><p class="section-label">Release boundary</p><h2 id="boundary-title">Complete locally, conditional live</h2></div>
+      <p>These are two different claims. The local product slice is complete; a real-provider release is not yet evidenced.</p>
+    </div>
+    <div class="boundary">
+      <article class="boundary-card boundary-card--local">
+        <h3>Local credentialless MVP · complete</h3>
+        <ul class="list">
+          <li>Parent and child mode are backed by a database app session.</li>
+          <li>Child mode cannot start before an exit PIN exists.</li>
+          <li>Canonical eligibility protects both library and direct watch.</li>
+          <li>Denied watch creates no player container or IFrame API request.</li>
+          <li>Parent and child logout revoke the backing session.</li>
+          <li>PIN cooldown and duplicate intake behavior are browser-tested.</li>
+        </ul>
+      </article>
+      <article class="boundary-card boundary-card--release">
+        <h3>Live release · still conditional</h3>
+        <ul class="list">
+          <li>Credential owner must confirm prior credential rotation or revocation.</li>
+          <li>Google OAuth callback and subject binding need real-provider evidence.</li>
+          <li>YouTube Data API metadata, quota, timeout, and embeddability need live evidence.</li>
+          <li>Official player behavior and residual YouTube exit paths need real tablet review.</li>
+          <li>Product owner must re-confirm acceptance of Level A playback limitations.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="changes-title">
+    <div class="section-heading">
+      <div><p class="section-label">Acceptance discoveries</p><h2 id="changes-title">Issues found and closed</h2></div>
+      <p>Browser verification exposed gaps that component and mocked repository tests did not catch.</p>
+    </div>
+    <div class="changes">
+      <article class="panel"><h3>Child-mode entry was invisible</h3><p>Added a protected “Enter child mode” control, a visible Parent-area exit link, success feedback after saving the PIN, and a server rule requiring a configured PIN.</p></article>
+      <article class="panel"><h3>Runtime review SQL was ambiguous</h3><p>PostgreSQL rejected the production review query with <code>42P08</code>. Positional action, UUID, and text parameters are now explicitly typed and covered by a real integration regression.</p></article>
+      <article class="panel"><h3>Player evidence needed isolation</h3><p>The Playwright test intercepts the official IFrame API URL with a deterministic test implementation. It verifies authorized initialization without executing third-party code and proves denied watch makes no request.</p></article>
+    </div>
+  </section>
+
+  <footer class="footer-note">Source of truth: the repository at the end of the 28 August 2026 local verification run. The Apple Silicon build ran under Rosetta 2; this produced a performance warning only, not a build failure.</footer>
+</main>

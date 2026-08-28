@@ -2,6 +2,15 @@
   "name": "my-youtube",
   "version": "0.1.0",
   "private": true,
+  "description": "A parent-curated family video library with a child-safe approval boundary.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nguyenduchoan/my-youtube.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nguyenduchoan/my-youtube/issues"
+  },
+  "homepage": "https://github.com/nguyenduchoan/my-youtube#readme",
   "packageManager": "pnpm@10.33.0",
   "engines": {
     "node": ">=24.0.0",
